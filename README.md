@@ -25,5 +25,8 @@ docker build -t nodejs-demo-app .
 docker run -d -p 3001:3000 nodejs-demo-app
 ```
 
+### Run the Jenkins pipeline
+Create a Jenkins Pipeline job configured with **Pipeline script from SCM**, use the GitHub repository URL, set the branch specifier to `*/main`, and set the script path to `Jenkinsfile`. The Windows agent must have Node.js, npm, and Docker available to the Jenkins service account. The pipeline builds local images tagged `nodejs-demo-app:<build-number>` and `nodejs-demo-app:latest`; it does not push images to Docker Hub.
+
 ### Outcome
 Successfully created an automated CI/CD pipeline that tests the application and publishes its Docker image without needing to perform these steps manually.
